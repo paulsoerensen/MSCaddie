@@ -90,6 +90,12 @@ public class MatchService : IMatchService
         IEnumerable<MatchResultDto> dtos = await _matchRepository.GetMatchResults(matchId);
         return mapper.Map<IEnumerable<MatchResultModel>>(dtos);
     }
+    public async Task<IEnumerable<ListEntryModel>?> GetMatchResults(DateTime start, DateTime end)
+    {
+        _logger.LogInformation("Called GetMatchResults");
+        IEnumerable<ListEntryDto> dtos = await _matchRepository.GetMatchResults(start, end);
+        return mapper.Map<IEnumerable<ListEntryModel>>(dtos);
+    }
 
     public async Task<IEnumerable<ListEntryModel>?> GetMatchResultDates(DateTime startDate, DateTime endDate)
     {

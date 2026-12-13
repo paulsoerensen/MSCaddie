@@ -27,6 +27,8 @@ public interface IMatchRepository
     Task<MatchDto> MatchUpsert(MatchDto dto);
 
     Task<IEnumerable<MatchResultDto>> GetMatchResults(int matchId);
+    Task<IEnumerable<ListEntryDto>> GetMatchResults(DateTime start, DateTime end);
+
     Task<IEnumerable<DateTimeItem>> GetMatchResultDates(DateTime startDate, DateTime endDate);
     Task<IEnumerable<MatchResultDto>?> GetMatchResultForRegistration(int matchId);
     Task<MatchResultDto> MatchResultUpsert(MatchResultDto dto);

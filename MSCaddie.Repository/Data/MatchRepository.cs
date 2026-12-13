@@ -5,7 +5,9 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using MSCaddie.Repository.Dtos;
 using MSCaddie.Repository.Interfaces;
+using MSCaddie.Repository.Models;
 using System.Data;
+using System.Text.RegularExpressions;
 
 
 namespace MSCaddie.Repository.Data
@@ -57,6 +59,18 @@ namespace MSCaddie.Repository.Data
 
             return await db.QueryAsync<MatchResultDto>("[ms].[MatchResultSelectWinners] @MatchId", new { matchId });
         }
+
+
+        public async Task<IEnumerable<ListEntryDto>> GetMatchResults(DateTime start, DateTime end)
+        {
+            string sql = $"SELECT distinct r.VgcNo, r.Fullname " +
+                        "FROM     ms.vMatchResult r " +
+                        "WHERE r.MAtchDate between @StartDate and @EndDate ORDER BY r.Lastname";
+
+            using IDbConnection db = new SqlConnection(ConnectionString);
+            return await db.QueryAsync<ListEntryDto>(sql, new { StartDate = start, EndDate = end });
+        }
+
         public async Task<IEnumerable<MatchResultDto>?>GetMatchResultForRegistration(int matchId)
         {
             try
