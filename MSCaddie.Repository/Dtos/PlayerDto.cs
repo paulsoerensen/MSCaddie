@@ -1,4 +1,6 @@
-﻿namespace MSCaddie.Repository.Dtos;
+﻿using System.Globalization;
+
+namespace MSCaddie.Repository.Dtos;
 
 public class PlayerDto
 {
@@ -21,5 +23,18 @@ public class PlayerDto
     //public bool Auth { get; set; }
     public int? Season { get; set; }
     public DateTime LastUpdate { get; set; }
+    public string Fullname
+    {
+        get
+        {
+            if (string.IsNullOrEmpty(Firstname))
+                return this?.Lastname;
+            if (string.IsNullOrEmpty(Lastname))
+                return this?.Firstname;
+
+            return string.Format(CultureInfo.InstalledUICulture, $"{Firstname?.Trim()} {Lastname?.Trim()}");
+        }
+        set {; }
+    }
 
 }

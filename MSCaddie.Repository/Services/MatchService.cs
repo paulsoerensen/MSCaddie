@@ -34,6 +34,11 @@ public class MatchService : IMatchService
                     opt.MapFrom(src => src.Key))
                 .ForMember(dest => dest.KeyValue, opt =>
                     opt.MapFrom(src => src.Value));
+            cfg.CreateMap<PlayerDto, ListEntryModel>()
+                .ForMember(dest => dest.Key, opt =>
+                    opt.MapFrom(src => src.VgcNo))
+                .ForMember(dest => dest.Value, opt =>
+                    opt.MapFrom(src => src.Fullname));
             cfg.CreateMap<DateTimeItem, ListEntryModel>()
                 .ForMember(dest => dest.Key, opt =>
                     opt.MapFrom(src => src.Key))
@@ -93,7 +98,7 @@ public class MatchService : IMatchService
     public async Task<IEnumerable<ListEntryModel>?> GetMatchResults(DateTime start, DateTime end)
     {
         _logger.LogInformation("Called GetMatchResults");
-        IEnumerable<ListEntryDto> dtos = await _matchRepository.GetMatchResults(start, end);
+        IEnumerable<PlayerDto> dtos = await _matchRepository.GetMatchResults(start, end);
         return mapper.Map<IEnumerable<ListEntryModel>>(dtos);
     }
 

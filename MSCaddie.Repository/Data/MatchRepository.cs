@@ -61,14 +61,14 @@ namespace MSCaddie.Repository.Data
         }
 
 
-        public async Task<IEnumerable<ListEntryDto>> GetMatchResults(DateTime start, DateTime end)
+        public async Task<IEnumerable<PlayerDto>> GetMatchResults(DateTime start, DateTime end)
         {
-            string sql = $"SELECT distinct r.VgcNo, r.Fullname " +
+            string sql = $"SELECT distinct r.VgcNo, r.Firstname, r.Lastname " +
                         "FROM     ms.vMatchResult r " +
                         "WHERE r.MAtchDate between @StartDate and @EndDate ORDER BY r.Lastname";
 
             using IDbConnection db = new SqlConnection(ConnectionString);
-            return await db.QueryAsync<ListEntryDto>(sql, new { StartDate = start, EndDate = end });
+            return await db.QueryAsync<PlayerDto>(sql, new { StartDate = start, EndDate = end });
         }
 
         public async Task<IEnumerable<MatchResultDto>?>GetMatchResultForRegistration(int matchId)

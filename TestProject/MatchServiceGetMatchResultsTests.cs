@@ -1,0 +1,97 @@
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using MSCaddie.Repository.Interfaces;
+using MSCaddie.Repository.Models;
+using MSCaddie.Repository.Services;
+
+namespace TestProject;
+
+public class MatchServiceGetMatchResultsTests
+{
+    private static readonly string connectionString =
+        Environment.GetEnvironmentVariable("MSCADDIE_TEST_CONNECTIONSTRING")
+        ?? "Server=mssql1.unoeuro.com;Database=vgcms_dk_db;User Id=vgcms_dk;Password=passiv";
+
+    private static IMatchService CreateService()
+    {
+        IConfiguration configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(
+            [
+                new KeyValuePair<string, string?>("ConnectionStrings:DefaultConnection", connectionString)
+            ])
+            .Build();
+
+        IServiceCollection services = new ServiceCollection()
+            .AddSingleton<IConfiguration>(configuration)
+            .AddLogging()
+            .AddRepositoryServices()
+            .AddScoped<IMatchService, MatchService>()
+            .AddAutoMapper(cfg => { }, AppDomain.CurrentDomain.GetAssemblies());
+
+        ServiceProvider serviceProvider = services.BuildServiceProvider();
+
+        return serviceProvider.GetRequiredService<IMatchService>();
+    }
+
+    [Fact]
+    public async Task GetMatchResults_UsesRealServiceAndRepositories()
+    {
+        // Arrange
+        IMatchService service = CreateService();
+
+        DateTime startDate = new DateTime(2020, 1, 1);
+        DateTime endDate = DateTime.Now;
+
+        // Act
+        IEnumerable<ListEntryModel>? result = await service.GetMatchResults(startDate, endDate);
+
+        // Assert
+        Assert.NotNull(result);
+
+        List<ListEntryModel> list = result.ToList();
+        Assert.All(list, item =>
+        {
+            Assert.True(item.Key >= 0);
+            Assert.False(string.IsNullOrWhiteSpace(item.Value));
+        });
+    }
+
+    [Fact]
+    public async Task GetMatchResults_ReturnsEmpty_WhenNoMatchesInRange()
+    {
+        // Arrange
+        IMatchService service = CreateService();
+
+        DateTime startDate = new DateTime(1900, 1, 1);
+        DateTime endDate = new DateTime(1900, 12, 31);
+
+        // Act
+        IEnumerable<ListEntryModel>? result = await service.GetMatchResults(startDate, endDate);
+
+        // Assert
+        Assert.NotNull(result);
+        Assert.Empty(result);
+    }
+
+    [Fact]
+    public async Task GetMatchResults_ReturnsDistinctPlayers()
+    {
+        // Arrange
+        IMatchService service = CreateService();
+
+        DateTime startDate = new DateTime(2020, 1, 1);
+        DateTime endDate = DateTime.Now;
+
+        // Act
+        IEnumerable<ListEntryModel>? result = await service.GetMatchResults(startDate, endDate);
+
+        // Assert
+        Assert.NotNull(result);
+
+        List<(int Key, string? Value)> entries = result
+            .Select(r => (r.Key, r.Value))
+            .ToList();
+
+        Assert.Equal(entries.Count, entries.Distinct().Count());
+    }
+}
