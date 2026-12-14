@@ -28,6 +28,7 @@ public interface IMatchRepository
 
     Task<IEnumerable<MatchResultDto>> GetMatchResults(int matchId);
     Task<IEnumerable<PlayerDto>> GetMatchResults(DateTime start, DateTime end);
+    Task<IEnumerable<MatchResultDto>> GetPlayerMatchResults(DateTime start, DateTime end, int vgcNo);
 
     Task<IEnumerable<DateTimeItem>> GetMatchResultDates(DateTime startDate, DateTime endDate);
     Task<IEnumerable<MatchResultDto>?> GetMatchResultForRegistration(int matchId);

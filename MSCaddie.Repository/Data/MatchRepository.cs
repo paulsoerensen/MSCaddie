@@ -60,6 +60,18 @@ namespace MSCaddie.Repository.Data
             return await db.QueryAsync<MatchResultDto>("[ms].[MatchResultSelectWinners] @MatchId", new { matchId });
         }
 
+        public async Task<IEnumerable<MatchResultDto>> GetPlayerMatchResults(DateTime start, DateTime end, int vgcNo)
+        {
+            string sql = "SELECT VgcNo, Firstname, Lastname, MatchDate, Brutto, Hcp, Hallington, HcpIndex, " +
+                "Netto, Points, Shootout, OverallWinner, MatchId, DamstahlPoints, Birdies, Puts, CourseName, ClubName, Official " +
+                "FROM   ms.vMatchResult  " +
+                "WHERE VgcNo=@VgcNo and @Start <= MatchDate  and MatchDate < @End " +
+                "ORDER BY MatchDate desc";
+
+            using IDbConnection db = new SqlConnection(ConnectionString);
+            return await db.QueryAsync<MatchResultDto>(sql, 
+                new {Start = start, End = end, VgcNo = vgcNo} );
+        }
 
         public async Task<IEnumerable<PlayerDto>> GetMatchResults(DateTime start, DateTime end)
         {
