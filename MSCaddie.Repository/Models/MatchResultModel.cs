@@ -8,8 +8,24 @@ public class MatchResultModel
     public int? MatchResultId { get; set; }
     public int MemberShipId { get; set; }
     public int MatchId { get; set; }
+    public DateTime MatchDate { get; set; }
+    public string MatchDateDisplay => $"{MatchDate:dd MMM, yyyy}";
+
     public string ClubName { get; set; }
     public string CourseName { get; set; }
+    public string? CourseText
+    {
+        get
+        {
+            if (!string.Equals(CourseName, ClubName))
+            {
+                return ClubName + " (" + CourseName + ")";
+            }
+
+            return ClubName;
+        }
+    }
+
     public string Matchform { get; set; }
     public int MatchformId { get; set; }
     public int VgcNo { get; set; }
@@ -45,12 +61,14 @@ public class MatchResultModel
     public string? BirdieString => (Birdies ?? 0) == 0 ? null : ((Birdies > 1) ? $"{Fullname} ({Birdies})" : Fullname);
     public bool InBirdies { get; set; }
     public bool InNearestPin { get; set; }
+    public bool IsHallington => Matchform.Equals("Hallington");
+    public bool NotHallington => !IsHallington;
+    public bool IsStrokePlay => Matchform.Equals("Slagspil");
+    public string? Sponsor { get; set; } = "Mens Section";
     public int? Shootout { get; set; }
     public int Rank { get; set; }
     public bool Official { get; set; }
     public int No { get; set; }
-    public bool IsStrokePlay { get; set; }
-    public bool IsHallington { get; set; }
     public int Par { get; set; } = 72;
     public int? ShootOut { get; set; }
     public string ScoreText
