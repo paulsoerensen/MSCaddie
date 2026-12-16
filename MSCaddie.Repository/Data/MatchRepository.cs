@@ -63,7 +63,7 @@ namespace MSCaddie.Repository.Data
         public async Task<IEnumerable<MatchResultDto>> GetPlayerMatchResults(DateTime start, DateTime end, int vgcNo)
         {
             string sql = "SELECT VgcNo, Firstname, Lastname, MatchDate, Brutto, Hcp, Hallington, HcpIndex, " +
-                "Netto, Points, Shootout, OverallWinner, MatchId, DamstahlPoints, Birdies, Puts, CourseName, ClubName, Official " +
+                "Netto, Points, Shootout, OverallWinner, MatchId, DamstahlPoints, Birdies, Puts, CourseName, ClubName, Official, " +
                 "ClubName, CourseName, MatchText, MatchForm " +
                 "FROM   ms.vMatchResult  " +
                 "WHERE VgcNo=@VgcNo and @Start <= MatchDate  and MatchDate < @End " +

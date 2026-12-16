@@ -58,7 +58,8 @@ public class MatchResultModel
     public int? DamstahlPoints { get; set; }
     public int? Hallington { get; set; }
     public int? Birdies { get; set; }
-    public string? BirdieString => (Birdies ?? 0) == 0 ? null : ((Birdies > 1) ? $"{Fullname} ({Birdies})" : Fullname);
+    public string? BirdieNameString => (Birdies ?? 0) == 0 ? null : ((Birdies > 1) ? $"{Fullname} ({Birdies})" : Fullname);
+    public string? BirdieString => (Birdies ?? 0) == 0 ? null : InBirdies? $"{Birdies }": "";
     public bool InBirdies { get; set; }
     public bool InNearestPin { get; set; }
     public bool IsHallington => Matchform.Equals("Hallington");
