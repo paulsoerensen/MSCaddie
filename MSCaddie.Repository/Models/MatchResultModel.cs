@@ -8,11 +8,26 @@ public class MatchResultModel
     public int? MatchResultId { get; set; }
     public int MemberShipId { get; set; }
     public int MatchId { get; set; }
+    public string ClubName { get; set; }
+    public string CourseName { get; set; }
+    public string Matchform { get; set; }
     public int MatchformId { get; set; }
     public int VgcNo { get; set; }
     public string? Firstname { get; set; }
     public string? Lastname { get; set; }
-    public string Fullname { get; set; }
+    public string Fullname
+    {
+        get
+        {
+            if (string.IsNullOrEmpty(Firstname))
+                return this?.Lastname;
+            if (string.IsNullOrEmpty(Lastname))
+                return this?.Firstname;
+
+            return string.Format(CultureInfo.InstalledUICulture, $"{Firstname?.Trim()} {Lastname?.Trim()}");
+        }
+        set {; }
+    }
     public string WinnerText => Rank == 1 ? "Overall vinder" : "";
     public bool Dining { get; set; }
     public int HcpGroup { get; set; }
@@ -27,7 +42,7 @@ public class MatchResultModel
     public int? DamstahlPoints { get; set; }
     public int? Hallington { get; set; }
     public int? Birdies { get; set; }
-    public string? BirdieString { get; set; }
+    public string? BirdieString => (Birdies ?? 0) == 0 ? null : ((Birdies > 1) ? $"{Fullname} ({Birdies})" : Fullname);
     public bool InBirdies { get; set; }
     public bool InNearestPin { get; set; }
     public int? Shootout { get; set; }
@@ -38,7 +53,28 @@ public class MatchResultModel
     public bool IsHallington { get; set; }
     public int Par { get; set; } = 72;
     public int? ShootOut { get; set; }
-
-    public string ScoreText { get; set; }
-    public int? ToPar { get; set; }
+    public string ScoreText
+    {
+        get
+        {
+            switch (MatchformId)
+            {
+                case 1:
+                    return $"Brutto/Netto: {Brutto}/{Netto} ({ToPar})";
+                case 3:
+                    return $"Hallington: {Hallington}";
+                default:
+                    return $"Points: {Points}";
+            }
+        }
+    }
+    public int? ToPar
+    {
+        get
+        {
+            if (Brutto != null)
+                return Brutto - Par + 72;
+            return null;
+        }
+    }
 }
