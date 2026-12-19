@@ -1,4 +1,5 @@
-﻿using MSCaddie.Repository.Models;
+﻿using MSCaddie.Repository.Dtos;
+using MSCaddie.Repository.Models;
 
 namespace MSCaddie.Repository.Interfaces
 {
@@ -23,5 +24,25 @@ namespace MSCaddie.Repository.Interfaces
         Task<IEnumerable<NearestPinResultModel>?> GetNearestPinResults(int matchId);
         Task<NearestPinResultModel> UpdateNearestPinResult(NearestPinResultModel model);
         Task<bool> DeleteNearestPinResult(int id);
+
+        #region Rankings    
+        Task<IEnumerable<RankModel>> GetDamstahlRanking(DateTime start, DateTime end);
+        Task<IEnumerable<RankModel>> GetBruttoRanking(DateTime start, DateTime end);
+
+        Task<IEnumerable<RankModel>> GetHallingtonRanking(DateTime start, DateTime end);
+
+        Task<IEnumerable<RankModel>> GetNettoRanking(DateTime start, DateTime end);
+
+        Task<IEnumerable<RankModel>> GetPutsRanking(DateTime start, DateTime end);
+
+        Task<IEnumerable<RankModel>> GetBirdiesRanking(DateTime start, DateTime end);
+        Task<IEnumerable<RankModel>> GetOverallRanking(DateTime start, DateTime end);
+
+        Task<IEnumerable<RankModel>> GetShootOutRanking(DateTime start, DateTime end);
+
+        Task<IEnumerable<RankModel>> GetStablefordRanking(DateTime start, DateTime end);
+
+        Task<IEnumerable<RankModel>> GetNearestPinRanking(DateTime start, DateTime end);
+        #endregion
     }
 }

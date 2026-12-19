@@ -1,25 +1,27 @@
 ﻿using AutoMapper;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
+using MSCaddie.Repository.Data;
 using MSCaddie.Repository.Dtos;
 using MSCaddie.Repository.Interfaces;
 using MSCaddie.Repository.Models;
+using System.Globalization;
 
 namespace MSCaddie.Repository.Services;
 public class MatchService : IMatchService
 {
     IMatchRepository _matchRepository;
+    IAdminRepository _adminmRepository;
     ILogger<MatchService> _logger;
     IMapper mapper;
-    int season = 2000;
 
     public MatchService(IMatchRepository matchRepository,
         IAdminRepository adminRepo,
         ILogger<MatchService> logger)
     {
         _matchRepository = matchRepository;
+        _adminmRepository = adminRepo;
         _logger = logger;
-        season = adminRepo.Season;
         mapper = new MapperConfiguration(cfg =>
         {
             cfg.CreateMap<MatchDto, MatchModel>().ReverseMap();
@@ -45,9 +47,148 @@ public class MatchService : IMatchService
                 .ForMember(dest => dest.DateTimeValue, opt =>
                     opt.MapFrom(src => src.Value));
             cfg.CreateMap<NearestPinResultDto, NearestPinResultModel>().ReverseMap();
+
+            #region Rank
+            cfg.CreateMap<RankItemDamstahlDto, RankModel>()
+                            .ForMember(dest => dest.MatchDate,
+                                        opts => opts.MapFrom(s => DateTime.Now))
+                            .ForMember(dest => dest.Name,
+                                        opts => opts.MapFrom(src =>
+                                            string.Format("{0} {1}",
+                                               src.Firstname, src.Lastname)))
+                            .ForMember(dest => dest.Rank,
+                                        opts => opts.MapFrom(src => src.Rank))
+                            .ForMember(dest => dest.Name,
+                                        opts => opts.MapFrom(src =>
+                                            string.Format("{0} {1}",
+                                               src.Firstname, src.Lastname)))
+                            .ForMember(dest => dest.Score,
+                                        opts => opts.MapFrom(src => src.DamstahlTotal))
+                            .ForMember(dest => dest.Rounds,
+                                        opts => opts.MapFrom(src => src.HcpGroup))
+                            .ForMember(dest => dest.MinValue,
+                                        opts => opts.MapFrom(src => src.DamstahlMin));
+
+            cfg.CreateMap<RankItemBruttoDto, RankModel>()
+                            .ForMember(dest => dest.MatchDate,
+                                        opts => opts.MapFrom(s => DateTime.Now))
+                            .ForMember(dest => dest.Name,
+                                        opts => opts.MapFrom(src =>
+                                            string.Format("{0} {1}",
+                                               src.Firstname, src.Lastname)))
+                            .ForMember(dest => dest.Score,
+                                        opts => opts.MapFrom(src => src.Brutto))
+                            .ForMember(dest => dest.Rounds,
+                                        opts => opts.MapFrom(src => src.Count));
+
+            cfg.CreateMap<RankItemHallingtonDto, RankModel>()
+                            .ForMember(dest => dest.MatchDate,
+                                        opts => opts.MapFrom(s => DateTime.Now))
+                            .ForMember(dest => dest.Name,
+                                        opts => opts.MapFrom(src =>
+                                            string.Format("{0} {1}",
+                                               src.Firstname, src.Lastname)))
+                            .ForMember(dest => dest.Score,
+                                        opts => opts.MapFrom(src => src.Score))
+                            .ForMember(dest => dest.Rounds,
+                                        opts => opts.MapFrom(src => src.Count));
+
+            cfg.CreateMap<RankItemNettoDto, RankModel>()
+                            .ForMember(dest => dest.MatchDate,
+                                        opts => opts.MapFrom(s => DateTime.Now))
+                            .ForMember(dest => dest.Name,
+                                        opts => opts.MapFrom(src =>
+                                            string.Format("{0} {1}",
+                                               src.Firstname, src.Lastname)))
+                            .ForMember(dest => dest.Rounds,
+                                        opts => opts.MapFrom(src => src.Count));
+
+            cfg.CreateMap<RankItemPutsDto, RankModel>()
+                            .ForMember(dest => dest.MatchDate,
+                                        opts => opts.MapFrom(s => DateTime.Now))
+                            .ForMember(dest => dest.Name,
+                                        opts => opts.MapFrom(src =>
+                                            string.Format("{0} {1}",
+                                               src.Firstname, src.Lastname)))
+                            .ForMember(dest => dest.Rounds,
+                                        opts => opts.MapFrom(src => src.Count));
+
+            cfg.CreateMap<RankItemBirdiesDto, RankModel>()
+                            .ForMember(dest => dest.MatchDate,
+                                        opts => opts.MapFrom(s => DateTime.Now))
+                            .ForMember(dest => dest.Name,
+                                        opts => opts.MapFrom(src =>
+                                            string.Format("{0} {1}",
+                                               src.Firstname, src.Lastname)))
+                            .ForMember(dest => dest.Rounds,
+                                        opts => opts.MapFrom(src => src.Count));
+
+            cfg.CreateMap<RankItemStablefordDto, RankModel>()
+                            .ForMember(dest => dest.MatchDate,
+                                        opts => opts.MapFrom(s => DateTime.Now))
+                            .ForMember(dest => dest.Name,
+                                        opts => opts.MapFrom(src =>
+                                            string.Format("{0} {1}",
+                                               src.Firstname, src.Lastname)))
+                            .ForMember(dest => dest.MinValue,
+                                        opts => opts.MapFrom(src => src.Average))
+                            .ForMember(dest => dest.Score,
+                                        opts => opts.MapFrom(src => src.Total))
+                            .ForMember(dest => dest.Rounds,
+                                        opts => opts.MapFrom(src => src.Count));
+
+            cfg.CreateMap<RankItemShootOutDto, RankModel>()
+                            .ForMember(dest => dest.MatchDate,
+                                        opts => opts.MapFrom(s => DateTime.Now))
+                            .ForMember(dest => dest.Name,
+                                        opts => opts.MapFrom(src =>
+                                            string.Format("{0} {1}",
+                                               src.Firstname, src.Lastname)))
+                            .ForMember(dest => dest.Rounds,
+                                        opts => opts.MapFrom(src => src.Count));
+
+            cfg.CreateMap<RankItemNearestPinDto, RankModel>()
+                            .ForMember(dest => dest.CourseText,
+                                        opts => opts.MapFrom(src =>
+                                            string.Format("{0:d MMM}, {1}",
+                                               src.MatchDate, src.CourseName)))
+                            .ForMember(dest => dest.ExtraText,
+                                        opts => opts.MapFrom(src => src.PinName))
+                            .ForMember(dest => dest.Name,
+                                        opts => opts.MapFrom(src =>
+                                            string.Format("{0} {1}",
+                                               src.Firstname, src.Lastname)))
+                            .ForMember(dest => dest.MinValue,
+                                        opts => opts.MapFrom(src => src.DistanceInCm));
+
+            cfg.CreateMap<RankItemOverallWinnerDto, RankModel>()
+                            .ForMember(dest => dest.Name,
+                                        opts => opts.MapFrom(src =>
+                                            string.Format("{0} {1}",
+                                               src.Firstname, src.Lastname)))
+                            .ForMember(dest => dest.CourseText,
+                                        opts => opts.MapFrom(src =>
+                                            string.Format(CultureInfo.InstalledUICulture, "{0}, {1}", src.ClubName.Trim(), src.CourseName)))
+                            .ForMember(dest => dest.Score,
+                                        opts => opts.MapFrom(src => src.Score));
+
+            #endregion
+
         }, NullLoggerFactory.Instance)
         .CreateMapper();
     }
+
+    private SettingsDto? _settings;
+
+    public SettingsDto Settings
+    {
+        get
+        {
+            return _settings ??= _adminmRepository.GetSettings();
+        }
+    }
+
+    public int NoOfRoundsRankings { get { return Settings.NoOfRoundsRankings ?? 2; } }
 
     public async Task<NearestPinResultModel?> GetNearestPinResult(int nearestPinId)
     {
@@ -74,7 +215,7 @@ public class MatchService : IMatchService
     }
     public async Task<IEnumerable<MatchModel>?> GetMatches()
     {
-        IEnumerable<MatchDto> dtos = await _matchRepository.GetSeasonMatchList(season);
+        IEnumerable<MatchDto> dtos = await _matchRepository.GetSeasonMatchList(Settings.Season);
         return mapper.Map<IEnumerable<MatchModel>>(dtos);
     }
     public async Task<IEnumerable<MatchModel>?> GetMatches(DateTime start, DateTime end)
@@ -173,6 +314,69 @@ public class MatchService : IMatchService
         return mapper.Map<IEnumerable<MatchResultModel>>(dtos);
         //return await _client.GetFromJsonAsync<IEnumerable<MatchBirdieResultDto>>($"api/match/{matchId}/birdies");
     }
+
+    #region Rankings    
+    public async Task<IEnumerable<RankModel>> GetDamstahlRanking(DateTime start, DateTime end)
+    {   
+        var dtos = await _matchRepository.GetDamstahlRanking(start, end);
+        return mapper.Map<IEnumerable<RankModel>>(dtos);
+    }
+
+    public async Task<IEnumerable<RankModel>> GetBruttoRanking(DateTime start, DateTime end)
+    {
+        var dtos = await _matchRepository.GetBruttoRanking(start, end, NoOfRoundsRankings);
+        return mapper.Map<IEnumerable<RankModel>>(dtos);
+    }
+
+    public async Task<IEnumerable<RankModel>> GetHallingtonRanking(DateTime start, DateTime end)
+    {
+        var dtos = await _matchRepository.GetHallingtonRanking(start, end, NoOfRoundsRankings);
+        return mapper.Map<IEnumerable<RankModel>>(dtos);
+    }
+
+    public async Task<IEnumerable<RankModel>> GetNettoRanking(DateTime start, DateTime end)
+    {
+        var dtos = await _matchRepository.GetNettoRanking(start, end, NoOfRoundsRankings);
+        return mapper.Map<IEnumerable<RankModel>>(dtos);
+    }
+
+    public async Task<IEnumerable<RankModel>> GetPutsRanking(DateTime start, DateTime end)
+    {
+        var dtos = await _matchRepository.GetPutsRanking(start, end, NoOfRoundsRankings);
+        return mapper.Map<IEnumerable<RankModel>>(dtos);
+    }   
+
+    public async Task<IEnumerable<RankModel>> GetBirdiesRanking(DateTime start, DateTime end)
+    {
+        var dtos = await _matchRepository.GetBirdiesRanking(start, end, NoOfRoundsRankings);
+        return mapper.Map<IEnumerable<RankModel>>(dtos);
+    }
+
+    public async Task<IEnumerable<RankModel>> GetOverallRanking(DateTime start, DateTime end)
+    {
+        var dtos = await _matchRepository.GetOverallRanking(start, end);
+        return mapper.Map<IEnumerable<RankModel>>(dtos);
+    }
+
+    public async Task<IEnumerable<RankModel>> GetShootOutRanking(DateTime start, DateTime end)
+    {
+        var dtos = await _matchRepository.GetShootOutRanking(start, end);
+        return mapper.Map<IEnumerable<RankModel>>(dtos);
+    }
+
+    public async Task<IEnumerable<RankModel>> GetStablefordRanking(DateTime start, DateTime end)
+    {
+        var dtos = await _matchRepository.GetStablefordRanking(start, end);
+        return mapper.Map<IEnumerable<RankModel>>(dtos);
+    }
+
+    public async Task<IEnumerable<RankModel>> GetNearestPinRanking(DateTime start, DateTime end)
+    {
+        var dtos = await _matchRepository.GetNearestPinRanking(start, end);
+        return mapper.Map<IEnumerable<RankModel>>(dtos);
+    }
+
+    #endregion
 
 }
 

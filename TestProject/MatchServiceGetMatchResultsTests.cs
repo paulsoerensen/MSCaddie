@@ -94,4 +94,208 @@ public class MatchServiceGetMatchResultsTests
 
         Assert.Equal(entries.Count, entries.Distinct().Count());
     }
+
+    [Fact]
+    public async Task GetDamstahlRanking_ThisYear_ReturnsRecords()
+    {
+        // Arrange
+        IMatchService service = CreateService();
+
+        int year = DateTime.Now.Year;
+        DateTime startDate = new DateTime(year, 1, 1);
+        DateTime endDate = new DateTime(year, 12, 31);
+
+        // Act
+        IEnumerable<RankModel> result = await service.GetDamstahlRanking(startDate, endDate);
+
+        // Assert
+        Assert.NotNull(result);
+
+        List<RankModel> list = result.ToList();
+        Assert.NotEmpty(list);
+    }
+
+    #region Rankings
+
+    [Fact]
+    public async Task GetBruttoRanking_ThisYear_ReturnsRecords()
+    {
+        // Arrange
+        IMatchService service = CreateService();
+
+        int year = DateTime.Now.Year;
+        DateTime startDate = new DateTime(year, 1, 1);
+        DateTime endDate = new DateTime(year, 12, 31);
+
+        // Act
+        IEnumerable<RankModel> result = await service.GetBruttoRanking(startDate, endDate);
+
+        // Assert
+        Assert.NotNull(result);
+
+        List<RankModel> list = result.ToList();
+        Assert.NotEmpty(list);
+    }
+
+    [Fact]
+    public async Task GetHallingtonRanking_ThisYear_ReturnsRecords()
+    {
+        // Arrange
+        IMatchService service = CreateService();
+
+        int year = DateTime.Now.Year;
+        DateTime startDate = new DateTime(year, 1, 1);
+        DateTime endDate = new DateTime(year, 12, 31);
+
+        // Act
+        IEnumerable<RankModel> result = await service.GetHallingtonRanking(startDate, endDate);
+
+        // Assert
+        Assert.NotNull(result);
+
+        List<RankModel> list = result.ToList();
+        Assert.NotEmpty(list);
+    }
+
+    [Fact]
+    public async Task GetNettoRanking_ThisYear_ReturnsRecords()
+    {
+        // Arrange
+        IMatchService service = CreateService();
+
+        int year = DateTime.Now.Year;
+        DateTime startDate = new DateTime(year, 1, 1);
+        DateTime endDate = new DateTime(year, 12, 31);
+
+        // Act
+        IEnumerable<RankModel> result = await service.GetNettoRanking(startDate, endDate);
+
+        // Assert
+        Assert.NotNull(result);
+
+        List<RankModel> list = result.ToList();
+        Assert.NotEmpty(list);
+    }
+
+    [Fact]
+    public async Task GetPutsRanking_ThisYear_ReturnsRecords()
+    {
+        // Arrange
+        IMatchService service = CreateService();
+
+        int year = DateTime.Now.Year;
+        DateTime startDate = new DateTime(year, 1, 1);
+        DateTime endDate = new DateTime(year, 12, 31);
+
+        // Act
+        IEnumerable<RankModel> result = await service.GetPutsRanking(startDate, endDate);
+
+        // Assert
+        Assert.NotNull(result);
+
+        List<RankModel> list = result.ToList();
+        Assert.NotEmpty(list);
+    }
+
+    [Fact]
+    public async Task GetBirdiesRanking_ThisYear_ReturnsRecords()
+    {
+        // Arrange
+        IMatchService service = CreateService();
+
+        int year = DateTime.Now.Year;
+        DateTime startDate = new DateTime(year, 1, 1);
+        DateTime endDate = new DateTime(year, 12, 31);
+
+        // Act
+        IEnumerable<RankModel> result = await service.GetBirdiesRanking(startDate, endDate);
+
+        // Assert
+        Assert.NotNull(result);
+
+        List<RankModel> list = result.ToList();
+        Assert.NotEmpty(list);
+    }
+
+    [Fact]
+    public async Task GetOverallRanking_ThisYear_ReturnsRecords()
+    {
+        // Arrange
+        IMatchService service = CreateService();
+
+        int year = DateTime.Now.Year;
+        DateTime startDate = new DateTime(year, 1, 1);
+        DateTime endDate = new DateTime(year, 12, 31);
+
+        // Act
+        IEnumerable<RankModel> result = await service.GetOverallRanking(startDate, endDate);
+
+        // Assert
+        Assert.NotNull(result);
+
+        List<RankModel> list = result.ToList();
+        Assert.NotEmpty(list);
+    }
+
+    [Fact]
+    public async Task GetShootOutRanking_ThisYear_ReturnsRecords()
+    {
+        // Arrange
+        IMatchService service = CreateService();
+
+        int year = DateTime.Now.Year;
+        DateTime startDate = new DateTime(year, 1, 1);
+        DateTime endDate = new DateTime(year, 12, 31);
+
+        // Act
+        IEnumerable<RankModel> result = await service.GetShootOutRanking(startDate, endDate);
+
+        // Assert
+        Assert.NotNull(result);
+
+        List<RankModel> list = result.ToList();
+        Assert.NotEmpty(list);
+    }
+
+    [Fact]
+    public async Task GetStablefordRanking_ThisYear_ReturnsRecords()
+    {
+        // Arrange
+        IMatchService service = CreateService();
+
+        int year = DateTime.Now.Year;
+        DateTime startDate = new DateTime(year, 1, 1);
+        DateTime endDate = new DateTime(year, 12, 31);
+
+        // Act
+        IEnumerable<RankModel> result = await service.GetStablefordRanking(startDate, endDate);
+
+        // Assert
+        Assert.NotNull(result);
+
+        List<RankModel> list = result.ToList();
+        Assert.NotEmpty(list);
+    }
+
+    [Fact]
+    public async Task GetNearestPinRanking_ThisYear_ReturnsRecords()
+    {
+        // Arrange
+        IMatchService service = CreateService();
+
+        int year = DateTime.Now.Year;
+        DateTime startDate = new DateTime(year, 1, 1);
+        DateTime endDate = new DateTime(year, 12, 31);
+
+        // Act
+        IEnumerable<RankModel> result = await service.GetNearestPinRanking(startDate, endDate);
+
+        // Assert
+        Assert.NotNull(result);
+
+        List<RankModel> list = result.ToList();
+        Assert.NotEmpty(list);
+    }
+
+    #endregion
 }

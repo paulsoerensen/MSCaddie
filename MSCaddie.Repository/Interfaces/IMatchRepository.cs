@@ -1,4 +1,6 @@
+using Microsoft.Data.SqlClient;
 using MSCaddie.Repository.Dtos;
+using System.Data;
 
 namespace MSCaddie.Repository.Interfaces;
 
@@ -40,5 +42,28 @@ public interface IMatchRepository
     Task<IEnumerable<ListEntryDto>> GetMatchforms();
 
     #endregion
+
+    #region Rankings    
+    Task<IEnumerable<RankItemDamstahlDto>> GetDamstahlRanking(DateTime start, DateTime end);
+
+    Task<IEnumerable<RankItemBruttoDto>> GetBruttoRanking(DateTime start, DateTime end, int cnt);
+
+    Task<IEnumerable<RankItemHallingtonDto>> GetHallingtonRanking(DateTime start, DateTime end, int cnt);
+
+    Task<IEnumerable<RankItemNettoDto>> GetNettoRanking(DateTime start, DateTime end, int cnt);
+
+    Task<IEnumerable<RankItemPutsDto>> GetPutsRanking(DateTime start, DateTime end, int cnt);
+
+    Task<IEnumerable<RankItemBirdiesDto>> GetBirdiesRanking(DateTime start, DateTime end, int cnt);
+    Task<IEnumerable<RankItemOverallWinnerDto>> GetOverallRanking(DateTime start, DateTime end);
+
+    Task<IEnumerable<RankItemShootOutDto>> GetShootOutRanking(DateTime start, DateTime end);
+
+    Task<IEnumerable<RankItemStablefordDto>> GetStablefordRanking(DateTime start, DateTime end);
+
+    Task<IEnumerable<RankItemNearestPinDto>> GetNearestPinRanking(DateTime start, DateTime end);
+    
+    #endregion
+
 
 }
