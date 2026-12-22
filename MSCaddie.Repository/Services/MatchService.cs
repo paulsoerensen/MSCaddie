@@ -64,8 +64,8 @@ public class MatchService : IMatchService
                                                src.Firstname, src.Lastname)))
                             .ForMember(dest => dest.Score,
                                         opts => opts.MapFrom(src => src.DamstahlTotal))
-                            .ForMember(dest => dest.Rounds,
-                                        opts => opts.MapFrom(src => src.HcpGroup))
+                            .ForMember(dest => dest.HcpGroup,
+                                        opts => opts.MapFrom(src => src.HcpGroup == 1 ? "A" : "B"))
                             .ForMember(dest => dest.MinValue,
                                         opts => opts.MapFrom(src => src.DamstahlMin));
 
