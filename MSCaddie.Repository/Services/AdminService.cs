@@ -14,12 +14,10 @@ public class AdminService : IAdminService
     ILogger<AdminService> _logger;
     IMapper mapper;
 
-    private List<string> _settings;
     public AdminService(IAdminRepository repo,
         ILogger<AdminService> logger)
     {
         _repo = repo;
-        _settings = _repo.GetPropertyList();
         _logger = logger;
         mapper = new MapperConfiguration(cfg =>
         {

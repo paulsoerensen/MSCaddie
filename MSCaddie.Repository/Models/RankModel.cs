@@ -22,6 +22,7 @@ public class RankModel
     public string CourseText { get; set; }
     public decimal Score { get; set; }
     public int Rounds { get; set; }
+    public int HcpGroup { get; set; }
     public int MinValue { get; set; }
     public string MemberResultUrl { get; set; }
 }
