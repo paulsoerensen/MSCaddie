@@ -178,7 +178,7 @@ public class MatchService : IMatchService
                                         opts => opts.MapFrom(src =>
                                             string.Format(CultureInfo.InstalledUICulture, "{0}, {1}", src.ClubName.Trim(), src.CourseName)))
                             .ForMember(dest => dest.Score,
-                                        opts => opts.MapFrom(src => src.Score));
+                                        opts => opts.MapFrom(src => src.Points));
 
             #endregion
 

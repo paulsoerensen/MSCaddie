@@ -11,7 +11,7 @@ public class RankItemOverallWinnerDto
 
     public string Lastname { get; set; }
 
-    public int Score { get; set; }
+    public int Points { get; set; }
 
     public string CourseName { get; set; }
 
