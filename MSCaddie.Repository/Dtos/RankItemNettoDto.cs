@@ -11,7 +11,7 @@ public class RankItemNettoDto
 
     public string Lastname { get; set; }
 
-    public decimal Score { get; set; }
+    public decimal Netto { get; set; }
 
     public int Cnt { get; set; }
 }

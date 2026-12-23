@@ -10,7 +10,7 @@ public class RankItemShootOutDto
 
     public string Lastname { get; set; }
 
-    public int Score { get; set; }
+    public int Points { get; set; }
 
     public int Cnt { get; set; }
 }

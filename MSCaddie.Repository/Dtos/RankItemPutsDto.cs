@@ -11,7 +11,7 @@ public class RankItemPutsDto
 
     public string Lastname { get; set; }
 
-    public decimal Score { get; set; }
+    public decimal Puts { get; set; }
 
     public int Cnt { get; set; }
 }

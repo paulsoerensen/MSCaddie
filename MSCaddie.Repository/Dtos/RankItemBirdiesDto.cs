@@ -13,7 +13,7 @@ public class RankItemBirdiesDto
 
     public string Lastname { get; set; }
 
-    public decimal Score { get; set; }
+    public decimal Birdies { get; set; }
 
     public int Cnt { get; set; }
 

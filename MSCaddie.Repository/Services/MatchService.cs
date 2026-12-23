@@ -100,6 +100,8 @@ public class MatchService : IMatchService
                                         opts => opts.MapFrom(src =>
                                             string.Format("{0} {1}",
                                                src.Firstname, src.Lastname)))
+                            .ForMember(dest => dest.Score,
+                                        opts => opts.MapFrom(src => src.Netto))
                             .ForMember(dest => dest.Rounds,
                                         opts => opts.MapFrom(src => src.Cnt));
 
@@ -110,6 +112,8 @@ public class MatchService : IMatchService
                                         opts => opts.MapFrom(src =>
                                             string.Format("{0} {1}",
                                                src.Firstname, src.Lastname)))
+                            .ForMember(dest => dest.Score,
+                                        opts => opts.MapFrom(src => src.Puts))
                             .ForMember(dest => dest.Rounds,
                                         opts => opts.MapFrom(src => src.Cnt));
 
@@ -120,6 +124,8 @@ public class MatchService : IMatchService
                                         opts => opts.MapFrom(src =>
                                             string.Format("{0} {1}",
                                                src.Firstname, src.Lastname)))
+                            .ForMember(dest => dest.Score,
+                                        opts => opts.MapFrom(src => src.Birdies))
                             .ForMember(dest => dest.Rounds,
                                         opts => opts.MapFrom(src => src.Cnt));
 
@@ -144,7 +150,9 @@ public class MatchService : IMatchService
                                         opts => opts.MapFrom(src =>
                                             string.Format("{0} {1}",
                                                src.Firstname, src.Lastname)))
-                            .ForMember(dest => dest.Rounds,
+                             .ForMember(dest => dest.Score,
+                                        opts => opts.MapFrom(src => src.Points))
+                           .ForMember(dest => dest.Rounds,
                                         opts => opts.MapFrom(src => src.Cnt));
 
             cfg.CreateMap<RankItemNearestPinDto, RankModel>()
