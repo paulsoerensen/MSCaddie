@@ -79,7 +79,7 @@ public class MatchService : IMatchService
                             .ForMember(dest => dest.Score,
                                         opts => opts.MapFrom(src => src.Brutto))
                             .ForMember(dest => dest.Rounds,
-                                        opts => opts.MapFrom(src => src.Count));
+                                        opts => opts.MapFrom(src => src.Cnt));
 
             cfg.CreateMap<RankItemHallingtonDto, RankModel>()
                             .ForMember(dest => dest.MatchDate,
@@ -91,7 +91,7 @@ public class MatchService : IMatchService
                             .ForMember(dest => dest.Score,
                                         opts => opts.MapFrom(src => src.Score))
                             .ForMember(dest => dest.Rounds,
-                                        opts => opts.MapFrom(src => src.Count));
+                                        opts => opts.MapFrom(src => src.Cnt));
 
             cfg.CreateMap<RankItemNettoDto, RankModel>()
                             .ForMember(dest => dest.MatchDate,
@@ -101,7 +101,7 @@ public class MatchService : IMatchService
                                             string.Format("{0} {1}",
                                                src.Firstname, src.Lastname)))
                             .ForMember(dest => dest.Rounds,
-                                        opts => opts.MapFrom(src => src.Count));
+                                        opts => opts.MapFrom(src => src.Cnt));
 
             cfg.CreateMap<RankItemPutsDto, RankModel>()
                             .ForMember(dest => dest.MatchDate,
@@ -111,7 +111,7 @@ public class MatchService : IMatchService
                                             string.Format("{0} {1}",
                                                src.Firstname, src.Lastname)))
                             .ForMember(dest => dest.Rounds,
-                                        opts => opts.MapFrom(src => src.Count));
+                                        opts => opts.MapFrom(src => src.Cnt));
 
             cfg.CreateMap<RankItemBirdiesDto, RankModel>()
                             .ForMember(dest => dest.MatchDate,
@@ -121,7 +121,7 @@ public class MatchService : IMatchService
                                             string.Format("{0} {1}",
                                                src.Firstname, src.Lastname)))
                             .ForMember(dest => dest.Rounds,
-                                        opts => opts.MapFrom(src => src.Count));
+                                        opts => opts.MapFrom(src => src.Cnt));
 
             cfg.CreateMap<RankItemStablefordDto, RankModel>()
                             .ForMember(dest => dest.MatchDate,
@@ -135,7 +135,7 @@ public class MatchService : IMatchService
                             .ForMember(dest => dest.Score,
                                         opts => opts.MapFrom(src => src.Total))
                             .ForMember(dest => dest.Rounds,
-                                        opts => opts.MapFrom(src => src.Count));
+                                        opts => opts.MapFrom(src => src.Cnt));
 
             cfg.CreateMap<RankItemShootOutDto, RankModel>()
                             .ForMember(dest => dest.MatchDate,
@@ -145,7 +145,7 @@ public class MatchService : IMatchService
                                             string.Format("{0} {1}",
                                                src.Firstname, src.Lastname)))
                             .ForMember(dest => dest.Rounds,
-                                        opts => opts.MapFrom(src => src.Count));
+                                        opts => opts.MapFrom(src => src.Cnt));
 
             cfg.CreateMap<RankItemNearestPinDto, RankModel>()
                             .ForMember(dest => dest.CourseText,

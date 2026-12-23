@@ -13,5 +13,5 @@ public class RankItemNettoDto
 
     public decimal Score { get; set; }
 
-    public int Count { get; set; }
+    public int Cnt { get; set; }
 }

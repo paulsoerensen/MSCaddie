@@ -14,5 +14,5 @@ public class RankItemStablefordDto
 
     public int Average { get; set; }
 
-    public int Count { get; set; }
+    public int Cnt { get; set; }
 }

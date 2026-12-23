@@ -15,5 +15,5 @@ public class RankItemBruttoDto
 
     public decimal Brutto { get; set; }
 
-    public int Count { get; set; } = 0;
+    public int Cnt { get; set; } = 0;
 }
