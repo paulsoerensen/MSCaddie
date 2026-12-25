@@ -62,7 +62,7 @@ public class MatchRepository : RepositoryBase, IMatchRepository
     {
         string sql = "SELECT VgcNo, Firstname, Lastname, MatchDate, Brutto, Hcp, Hallington, HcpIndex, " +
             "Netto, Points, Shootout, OverallWinner, MatchId, DamstahlPoints, Birdies, Puts, CourseName, ClubName, Official, " +
-            "ClubName, CourseName, MatchText, MatchForm, MatchFormId, InBirdies " +
+            "ClubName, CourseName, MatchText, MatchForm, MatchFormId, InBirdies, Par " +
             "FROM   ms.vMatchResult  " +
             "WHERE VgcNo=@VgcNo and @Start <= MatchDate  and MatchDate < @End " +
             "ORDER BY MatchDate desc";

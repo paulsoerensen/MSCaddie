@@ -7,7 +7,7 @@ using System.Collections.Generic;
 
 namespace TestProject;
 
-public class MatchServiceGetMatchResultsTests
+public class MatchServiceTests
 {
     private static readonly string connectionString =
         Environment.GetEnvironmentVariable("MSCADDIE_TEST_CONNECTIONSTRING")
