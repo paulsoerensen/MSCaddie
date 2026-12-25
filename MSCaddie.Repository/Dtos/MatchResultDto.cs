@@ -38,21 +38,7 @@ public class MatchResultDto
     public int? Puts { get; set; }
     public int? Birdies { get; set; }
     public int? ShootOut { get; set; }
-    public string ScoreText
-    {
-        get
-        {
-            switch (MatchformId)
-            {
-                case 1:
-                    return $"Brutto/Netto: {Brutto}/{Netto} ({ToPar})";
-                case 3:
-                    return $"Hallington: {Hallington}";
-                default:
-                    return $"Points: {Points}";
-            }
-        }
-    }
+
     public int? ToPar
     {
         get

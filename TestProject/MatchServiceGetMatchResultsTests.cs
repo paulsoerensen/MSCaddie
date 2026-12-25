@@ -3,6 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using MSCaddie.Repository.Interfaces;
 using MSCaddie.Repository.Models;
 using MSCaddie.Repository.Services;
+using System.Collections.Generic;
 
 namespace TestProject;
 
@@ -294,6 +295,24 @@ public class MatchServiceGetMatchResultsTests
         Assert.NotNull(result);
 
         List<RankModel> list = result.ToList();
+        Assert.NotEmpty(list);
+    }
+
+    [Fact]
+    public async Task GetPlayerMatchResults_CurrentYearAndVgcNo1701_ReturnsResults()
+    {
+        int year = DateTime.Now.Year;
+        int vgcNo = 1701;
+        DateTime startDate = new DateTime(year, 1, 1);
+        DateTime endDate = new DateTime(year, 12, 31);
+
+        IMatchService service = CreateService();
+        IEnumerable < MatchResultModel> result = await service.GetPlayerMatchResults(startDate, endDate, vgcNo);
+
+        // Assert
+        Assert.NotNull(result);
+
+        List<MatchResultModel> list = result.ToList();
         Assert.NotEmpty(list);
     }
 
