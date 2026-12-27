@@ -316,5 +316,38 @@ public class MatchServiceTests
         Assert.NotEmpty(list);
     }
 
+    [Fact]
+    public async Task GetNextMatch_ReturnsUpcomingMatch()
+    {
+        // Arrange
+        IMatchService service = CreateService();
+
+        // Act
+        MatchModel? match = await service.GetNextMatch();
+
+        // Assert
+        Assert.NotNull(match);
+        Assert.True(match.MatchId > 0);
+        Assert.True(match.MatchDate >= DateTime.Today);
+    }
+
+    [Fact]
+    public async Task GetLastResult_ReturnsLatestWinner()
+    {
+        // Arrange
+        IMatchService service = CreateService();
+
+        // Act
+        MatchResultModel result = await service.GetLastResult();
+
+        // Assert
+        Assert.NotNull(result);
+        Assert.True(result.MatchId > 0);
+        Assert.True(result.VgcNo > 0);
+        Assert.True(result.MatchDate > DateTime.MinValue);
+        Assert.True(result.MatchDate <= DateTime.Now.AddDays(-22));
+        Assert.False(string.IsNullOrWhiteSpace(result.Fullname));
+    }
+
     #endregion
 }

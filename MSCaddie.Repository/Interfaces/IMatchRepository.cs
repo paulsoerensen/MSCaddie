@@ -23,6 +23,8 @@ public interface IMatchRepository
 
     #region Match
     Task<MatchDto?> GetMatch(int matchId);
+    Task<MatchDto?> GetNextMatch();
+
     Task<IEnumerable<MatchDto>> GetMatchList();
     Task<IEnumerable<MatchDto>> GetMatchList(DateTime start, DateTime end);
     Task<IEnumerable<MatchDto>> GetSeasonMatchList(int season);
@@ -31,6 +33,7 @@ public interface IMatchRepository
     Task<IEnumerable<MatchResultDto>> GetMatchResults(int matchId);
     Task<IEnumerable<PlayerDto>> GetMatchResults(DateTime start, DateTime end);
     Task<IEnumerable<MatchResultDto>> GetPlayerMatchResults(DateTime start, DateTime end, int vgcNo);
+    Task<MatchResultDto?> GetLastResult();
 
     Task<IEnumerable<DateTimeItem>> GetMatchResultDates(DateTime startDate, DateTime endDate);
     Task<IEnumerable<MatchResultDto>?> GetMatchResultForRegistration(int matchId);

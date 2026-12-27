@@ -6,6 +6,7 @@ namespace MSCaddie.Repository.Interfaces
     public interface IMatchService
     {
         Task<MatchModel?> GetMatch(int matchId);
+        Task<MatchModel?> GetNextMatch();
         Task<IEnumerable<MatchModel>?> GetMatches();
         Task<IEnumerable<MatchModel>?> GetMatches(DateTime start, DateTime end);
         Task<MatchModel> UpsertMatch(MatchModel match);
@@ -13,6 +14,7 @@ namespace MSCaddie.Repository.Interfaces
         Task<IEnumerable<ListEntryModel>?> GetMatchResults(DateTime start, DateTime end);
         Task<IEnumerable<ListEntryModel>?> GetMatchResultDates(DateTime startDate, DateTime endDate);
         Task<IEnumerable<MatchResultModel>> GetPlayerMatchResults(DateTime start, DateTime end, int vgcNo);
+        Task<MatchResultModel> GetLastResult();
         Task<IEnumerable<MatchResultModel>?> GetMatchBirdies(int matchId);
         Task<IEnumerable<MatchResultModel>?> MatchResultForRegistration(int matchId);
         Task<bool> UpsertResultMatch(MatchResultModel dto);

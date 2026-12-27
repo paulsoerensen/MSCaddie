@@ -21,7 +21,7 @@ public class MatchRepository : RepositoryBase, IMatchRepository
         season = adminRepo.Season;
     }
 
-    #region Method: MatchResults
+    #region MatchResults
 
     public async Task<IEnumerable<DateTimeItem>>GetMatchResultDates(DateTime seasonStart)
     {
@@ -43,7 +43,7 @@ public class MatchRepository : RepositoryBase, IMatchRepository
             "MatchDate, MatchResultId, MatchId, MatchFormId, HcpIndex, Hcp, Dining, " +
             "Puts, Birdies, [Rank], Official, VgcNo, ClubName, CourseName " +
             "from [ms].[vMatchResult]	" +
-            "WHERE ([OverallWinner] = 1) " +
+            "WHERE ([OverallWinner] = 1) AND MatchDate <= DATEADD(HOUR, -22, GETDATE()) " +
             "ORDER BY MatchDate DESC";
 
         using IDbConnection db = new SqlConnection(ConnectionString);
@@ -377,7 +377,7 @@ public class MatchRepository : RepositoryBase, IMatchRepository
     #endregion 
 
     #region Match
-    private const string matchSelect = @"select  
+    private const string matchSelect = @"  
                 [MatchId],[MatchDate],[MatchForm],[MatchText],[ClubId],[Sponsor],[SponsorLogoId],[CourseName]
                 ,[Par],RTrim([Tee]) as Tee,[CourseRating],[Slope],[Remarks],[Official],[ClubName],[MatchformId]
                 ,[CourseDetailId],[Shootout] 
@@ -387,22 +387,30 @@ public class MatchRepository : RepositoryBase, IMatchRepository
 
     public async Task<MatchDto?>GetMatch(int id)
     {
-        string sql = matchSelect + " where MatchId = @id " + orderBy;
+        string sql = $"select {matchSelect} where MatchId = @id {orderBy}";
 
         using IDbConnection db = new SqlConnection(ConnectionString);
         return (MatchDto?)(await db.QueryAsync<MatchDto>(sql, new { id })).FirstOrDefault();
     }
 
+    public async Task<MatchDto?> GetNextMatch()
+    {
+        string sql = $"select top(1) {matchSelect}  WHERE MatchDate > DATEADD(HOUR, -22, GETDATE()) {orderBy}";
+
+        using IDbConnection db = new SqlConnection(ConnectionString);
+        return (MatchDto?)(await db.QueryAsync<MatchDto>(sql)).FirstOrDefault();
+    }
+
     public async Task<IEnumerable<MatchDto>>GetMatchList()
     {
-        string sql = matchSelect + orderBy;
+        string sql = $"select {matchSelect} {orderBy}";
 
         using (IDbConnection db = new SqlConnection(ConnectionString))
         return (IEnumerable<MatchDto>)(await db.QueryAsync<MatchDto>(sql));
     }
     public async Task<IEnumerable<MatchDto>> GetMatchList(DateTime start, DateTime end)
     {
-        string sql = $"{matchSelect} WHERE @Start < MatchDate AND MatchDate < @End {orderBy}";
+        string sql = $"select {matchSelect} WHERE @Start < MatchDate AND MatchDate < @End {orderBy}";
 
         using (IDbConnection db = new SqlConnection(ConnectionString))
             return (await db.QueryAsync<MatchDto>(sql, new { Start = start, End = end }));
@@ -410,7 +418,7 @@ public class MatchRepository : RepositoryBase, IMatchRepository
 
     public async Task<IEnumerable<MatchDto>>GetSeasonMatchList(int season)
     {
-        string sql = matchSelect + " where Season = @season " + orderBy;
+        string sql = $"select {matchSelect} where Season = @season {orderBy}";
 
         using (IDbConnection db = new SqlConnection(ConnectionString))
         return (IEnumerable<MatchDto>)(await db.QueryAsync<MatchDto>(sql, new { season }));
