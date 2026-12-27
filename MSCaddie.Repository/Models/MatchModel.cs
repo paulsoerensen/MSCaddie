@@ -34,7 +34,7 @@ public class MatchModel
 
     public string? Sponsor { get; set; } = "Mens Section";
 
-    public int SponsorLogoId { get; set; }
+    public string? SponsorLogoId { get; set; }
 
     public int CourseDetailId { get; set; }
 
