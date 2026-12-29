@@ -20,6 +20,8 @@ public class MatchResultDto
     public int VgcNo { get; set; }
     public string Firstname { get; set; }
     public string Lastname { get; set; }
+    public string? Sponsor { get; set; }
+    public string? LogoUrl { get; set; }
     public int HcpGroup { get; set; }
     public int Rank { get; set; }
     public int No { get; set; }

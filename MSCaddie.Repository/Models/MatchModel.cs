@@ -15,7 +15,6 @@ public class MatchModel
     public int MatchId { get; set; }
     public int ClubId { get; set; }
 
-    [DisplayFormat(DataFormatString = "{0:dd MMM, yyyy}")]
     public DateTime MatchDate { get; set; }
     public string MatchDateDisplay => $"{MatchDate:dd MMM, yyyy}";
 

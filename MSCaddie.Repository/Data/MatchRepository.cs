@@ -38,7 +38,7 @@ public class MatchRepository : RepositoryBase, IMatchRepository
 
     public async Task<MatchResultDto?>GetLastResult()
     {
-        string sql = "SELECT TOP (1) FirstName, LastName, Brutto, Netto, " +
+        string sql = "SELECT TOP (1) FirstName, LastName, Brutto, Netto, Sponsor, LogoUrl" +
             "DamstahlPoints, Points, Hallington, Tee, MatchFormId, OverallWinner, " +
             "MatchDate, MatchResultId, MatchId, MatchFormId, HcpIndex, Hcp, Dining, " +
             "Puts, Birdies, [Rank], Official, VgcNo, ClubName, CourseName " +

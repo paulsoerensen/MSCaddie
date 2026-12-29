@@ -1,4 +1,3 @@
-
 using System.Globalization;
 
 namespace MSCaddie.Repository.Models;
@@ -9,7 +8,9 @@ public class MatchResultModel
     public int MemberShipId { get; set; }
     public int MatchId { get; set; }
     public DateTime MatchDate { get; set; }
-    public string MatchDateDisplay => $"{MatchDate:dd MMM, yyyy}";
+    public string? Sponsor { get; set; }
+    public string? LogoUrl { get; set; } = string.Empty;
+    public string MatchDateDisplay => MatchDate.ToString("dd MMM, yyyy", CultureInfo.GetCultureInfo("da-DK"));
 
     public string ClubName { get; set; }
     public string CourseName { get; set; }
@@ -65,7 +66,6 @@ public class MatchResultModel
     public bool IsHallington => Matchform.Equals("Hallington");
     public bool NotHallington => !IsHallington;
     public bool IsStrokePlay => Matchform.Equals("Slagspil");
-    public string? Sponsor { get; set; } = "Mens Section";
     public int? Shootout { get; set; }
     public int Rank { get; set; }
     public bool Official { get; set; }
