@@ -18,7 +18,7 @@ namespace MSCaddie.Repository.Dtos;
     public int Par { get; set; }
     public string? Tee { get; set; }
     public string? Sponsor { get; set; }
-    public string? SponsorLogoId { get; set; }
+    public string? LogoUrl { get; set; }
     public string? Remarks { get; set; }
     public decimal CourseRating { get; set; }
     public int Slope { get; set; }

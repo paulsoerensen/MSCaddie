@@ -11,6 +11,6 @@ public class TourModel
     public int UrlDescription { get; set; }
     public int NoOfMembers { get; set; }
     public int? MatchId { get; set; }
-    public int SponsorLogoId { get; set; }
+    public string LogoUrl { get; set; }
     public string UrlRegistration { get; set; }
 }

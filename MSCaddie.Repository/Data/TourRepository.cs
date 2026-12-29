@@ -23,7 +23,7 @@ public class TourRepository : RepositoryBase, ITourRepository
         try
         {
             string sql = @"SELECT [TourId],[TourDate],[Description],[LastRegistrationDate],[OpenForSignUp],[MaxNoOfMembers]
-                           [UrlDescription],[NoOfMembers],[MatchId],[SponsorLogoId],[UrlRegistration]
+                           [UrlDescription],[NoOfMembers],[MatchId],[LogoUrl],[UrlRegistration]
                            FROM [ms].[Tour] Where DATEPART(year, TourDate) = @Season";
             using IDbConnection db = new SqlConnection(ConnectionString);
             return await db.QueryAsync<TourDto>(sql, new { Season=season });
@@ -121,7 +121,7 @@ public class TourRepository : RepositoryBase, ITourRepository
         cmd.Parameters.AddWithValue("UrlDescription", dto.UrlDescription);
         cmd.Parameters.AddWithValue("NoOfMembers", dto.NoOfMembers);
         cmd.Parameters.AddWithValue("MatchId", (object)dto.MatchId ?? DBNull.Value);
-        cmd.Parameters.AddWithValue("SponsorLogoId", dto.SponsorLogoId);
+        cmd.Parameters.AddWithValue("LogoUrl", dto.LogoUrl);
         cmd.Parameters.AddWithValue("UrlRegistration", (object)dto.UrlRegistration ?? DBNull.Value);
 
         cmd.CommandTimeout = 240;

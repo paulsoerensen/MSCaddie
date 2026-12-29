@@ -378,9 +378,9 @@ public class MatchRepository : RepositoryBase, IMatchRepository
 
     #region Match
     private const string matchSelect = @"  
-                [MatchId],[MatchDate],[MatchForm],[MatchText],[ClubId],[Sponsor],[SponsorLogoId],[CourseName]
+                [MatchId],[MatchDate],[MatchForm],[MatchText],[ClubId],[Sponsor],[LogoUrl],[CourseName]
                 ,[Par],RTrim([Tee]) as Tee,[CourseRating],[Slope],[Remarks],[Official],[ClubName],[MatchformId]
-                ,[CourseDetailId],[Shootout] 
+                ,[CourseDetailId],[Shootout], LogoUrl 
                  from [ms].[vMatch] ";
 
     private const string orderBy = " order by MatchDate";
@@ -438,7 +438,7 @@ public class MatchRepository : RepositoryBase, IMatchRepository
         cmd.Parameters.AddWithValue("Par", dto.Par);
         cmd.Parameters.AddWithValue("Description", dto.MatchText);
         cmd.Parameters.AddWithValue("Sponsor", dto.Sponsor);
-        cmd.Parameters.AddWithValue("SponsorLogoId", dto.SponsorLogoId);
+        cmd.Parameters.AddWithValue("LogoUrl", dto.LogoUrl);
         cmd.Parameters.AddWithValue("Remarks", dto.Remarks);
         cmd.Parameters.AddWithValue("Official", dto.Official);
         cmd.Parameters.AddWithValue("Shootout", dto.Shootout);
