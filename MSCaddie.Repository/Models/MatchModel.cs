@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Globalization;
 
 namespace MSCaddie.Repository.Models;
 
@@ -16,7 +17,7 @@ public class MatchModel
     public int ClubId { get; set; }
 
     public DateTime MatchDate { get; set; }
-    public string MatchDateDisplay => $"{MatchDate:dd MMM, yyyy}";
+    public string MatchDateDisplay => MatchDate.ToString("dd MMM, yyyy", CultureInfo.GetCultureInfo("da-DK"));
 
     public int MatchformId { get; set; }
 
